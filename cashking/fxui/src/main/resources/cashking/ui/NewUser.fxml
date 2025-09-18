@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: FFC0CB;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cashking.ui.NewUserController">
+   <children>
+      <Text layoutX="63.0" layoutY="90.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CASHKING">
+         <font>
+            <Font size="48.0" />
+         </font>
+      </Text>
+      <Text fx:id="newUser" layoutX="214.0" layoutY="143.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New user:">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Text>
+      <Text layoutX="72.0" layoutY="215.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ID-number:" />
+      <Text layoutX="82.0" layoutY="266.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password:" />
+      <PasswordField fx:id="typedPassword" layoutX="198.0" layoutY="249.0" promptText="password" />
+      <Button fx:id="changeSceneMainPage" layoutX="453.0" layoutY="58.0" mnemonicParsing="false" onAction="#changeSceneMainPage" text="Cancel" />
+      <Button fx:id="changeSceneCashking" layoutX="453.0" layoutY="249.0" mnemonicParsing="false" onAction="#changeSceneCashking" text="Create user" />
+      <TextField fx:id="typedIDnum" layoutX="198.0" layoutY="198.0" promptText="IDnumber" />
+      <TextArea fx:id="feedbackBox" layoutX="198.0" layoutY="290.0" prefHeight="65.0" prefWidth="251.0" promptText="Feedback will show here" wrapText="true" />
+   </children>
+   <cursor>
+      <Cursor fx:constant="DEFAULT" />
+   </cursor>
+</AnchorPane>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: FFC0CB;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cashking.ui.CashkingController">
+   <children>
+      <TextArea fx:id="balance" layoutX="33.0" layoutY="92.0" prefHeight="63.0" prefWidth="200.0" />
+      <TextField fx:id="amountToDeposit" layoutX="250.0" layoutY="92.0" promptText="Amount to deposit" />
+      <TextField fx:id="amountToWithdraw" layoutX="250.0" layoutY="131.0" promptText="amount to withdraw" />
+      <Text fx:id="header" layoutX="33.0" layoutY="60.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CASHKING">
+         <font>
+            <Font size="48.0" />
+         </font>
+      </Text>
+      <Button fx:id="depositButton" layoutX="422.0" layoutY="93.0" mnemonicParsing="false" onAction="#handleDeposit" text="Deposit" />
+      <Button fx:id="withdrawButton" layoutX="422.0" layoutY="132.0" mnemonicParsing="false" onAction="#handleWithdraw" text="Withdraw" />
+      <Button fx:id="clearButton" layoutX="33.0" layoutY="168.0" mnemonicParsing="false" onAction="#handleClear" text="Clear" />
+      <Button fx:id="checkBalanceButton" layoutX="100.0" layoutY="168.0" mnemonicParsing="false" onAction="#handleCheckBalance" text="Check balance" />
+      <TextField fx:id="Feedback" layoutX="250.0" layoutY="169.0" promptText="Feedback will show here" />
+      <Button fx:id="logOut" layoutX="425.0" layoutY="28.0" mnemonicParsing="false" onAction="#changeSceneMainPage" text="Log out" />
+   </children>
+</AnchorPane>

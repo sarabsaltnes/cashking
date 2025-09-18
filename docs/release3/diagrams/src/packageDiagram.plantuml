@@ -1,0 +1,65 @@
+@startuml packageDiagram
+
+' Note: The architecture diagram requires graphviz to show.
+' Please run the following command to install: "brew install graphviz".
+
+title Package Diagram Cashking
+
+component FXUI {
+    folder cashking.ui
+    folder cashking.accessdata
+}
+
+component javafx {
+
+}
+
+component fxml {
+
+}
+
+FXUI ..> javafx
+FXUI ..> fxml
+cashking.ui ..> cashking.accessdata
+
+component persistance {
+    folder cashking.json
+}
+
+component core {
+    folder cashking.core
+}
+
+component "springboot" as springboot {
+    folder cashking.springboot
+}
+
+component "springboot" as springbootdepedency {
+
+}
+
+component "Jackson" as jacksondepedency {
+
+}
+
+cashking.accessdata ..> jacksondepedency
+cashking.accessdata ..> cashking.core
+cashking.accessdata ..> cashking.springboot
+cashking.accessdata ..> persistance
+
+cashking.springboot ..> cashking.core
+cashking.springboot ..> cashking.json
+
+cashking.springboot ..> springbootdepedency
+
+persistance ..> jacksondepedency
+
+skinparam folder{
+    BackgroundColor Yellow
+}
+
+skinparam component{
+    BackgroundColor Pink
+}
+
+@enduml

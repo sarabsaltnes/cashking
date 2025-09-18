@@ -1,0 +1,24 @@
+{
+
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "CashkingApp",
+            "request": "launch",
+            "mainClass": "cashking.ui/cashking.ui.CashkingApp",
+            "projectName": "fxui"
+        },
+        {
+            "type": "java",
+            "name": "Launch Java Application",
+            "request": "launch",
+            "mainClass": "cashking/fxui/src/cashking.cashkingApp",
+            "vmArgs": [
+                "--add-exports=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED",
+                "--add-exports=javafx.graphics/com.sun.javafx.fxml=ALL-UNNAMED",
+                "--add-opens=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"
+            ]
+        }
+    ] 
+}

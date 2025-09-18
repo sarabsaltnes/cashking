@@ -1,0 +1,18 @@
+@startuml sequenceDiagram
+
+title Sequence diagram: Logged in user checking the balance of their account
+
+actor User1
+
+User1 --> CashkingController : Clicks the "Check balance" button
+CashkingController --> CashkingRemoteAccess : handleCheckBalance()
+CashkingRemoteAccess --> "CashkingController: Springboot" : HTTP: getBalance()
+"CashkingController: Springboot" --> "CashkingService: Springboot" : getBalance()
+"CashkingService: Springboot" --> UserAccount : this.user.getAccount().getBalance()
+UserAccount --> "CashkingService: Springboot" : double balance
+"CashkingService: Springboot" --> "CashkingController: Springboot" : double balance
+"CashkingController: Springboot" --> CashkingRemoteAccess : double balance
+CashkingRemoteAccess --> CashkingController : double balance
+CashkingController --> User1 : TextArea "balance" shows balance of account
+
+@enduml

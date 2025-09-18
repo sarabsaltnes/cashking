@@ -1,0 +1,77 @@
+@startuml Architecture
+
+' Note: The architecture diagram requires graphviz to show.
+' Please run the following command to install: "brew install graphviz".
+
+package core{
+
+    interface Account {
+        + void deposit(Double amount)
+        + void withdraw(Double amount)
+        + Double getBalance()
+    }
+
+    UserAccount ..|> Account
+
+    class Bank {
+        - List<Account> accounts
+
+        + Bank()
+        + void addAccount(Account account)
+        + void removeAccount(Account account)
+        + boolean containsAccount(Account account)
+        + List<Account> getAccounts()
+        + void setAccounts(List<Account> accounts)
+    }
+
+    class UserAccount {
+        - Double balance
+
+        + UserAccount(Double amount)
+        + void deposit(Double amount)
+        + void withdraw(Double amount)
+        + Double getBalance()
+    }
+}
+
+
+package FXUI {
+    
+    class CashkingApp {
+        + void start(Stage primaryStage)
+    }
+
+    class CashkingController {
+        - FileHandler fileHandler
+        - Bank bank
+
+        + void initialize()
+        + void handleWithdraw()
+        + void handleDeposit()
+        + void handleCheckBalance()
+        + void handleClear()
+    }
+}
+
+
+package persistance {
+
+    class FileHandler {
+        - static final String DEFAULT_FILE_PATH
+        - String filePath
+        - ObjectMapper objectMapper
+
+        + FileHandler(String filePath)
+        + void writeToFile(Double amount)
+        + String readFromFile()
+        + void checkAndCreateFile()
+        + String getFilePath()
+        + void clearFile()
+    }
+}
+
+FXUI ..> core
+persistance ..> core
+FXUI ..> persistance
+
+@enduml

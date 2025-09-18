@@ -1,0 +1,138 @@
+@startuml classDiagram
+
+' Note: The architecture diagram requires graphviz to show.
+' Please run the following command to install: "brew install graphviz".
+
+title Class diagram of the most important classes of Cashking
+
+' CORE PACKAGE
+package core {
+
+    interface Account {
+        + void deposit(Double amount)
+        + void withdraw(Double amount)
+        + Double getBalance()
+    }
+
+    UserAccount ..|> Account
+
+    class Bank {
+        - List<User> users
+
+        + Bank()
+        + void addUser(User user)
+        + void removeUser(User user)
+        + boolean containsUser(User user)
+        + boolean containsUsername(String username)
+        + List<User> getUsers()
+        + User getUser(String idnum, String password)
+        + void setUsers(List<User> users)
+    }
+
+    class User {
+        - String IDnum
+        - String password
+        - UserAccount account
+
+        + User()
+        + User(@JsonProperty("idnum") String iDnum,
+                @JsonProperty("password") String password,
+                @JsonProperty("account") UserAccount account)
+        - setIDnum(String iDnum)
+        - setPassword(String password)
+        + setAccount(UserAccount account)
+        + String getIDnum()
+        + String getPassword()
+        + UserAccount getAccount()
+        + boolean checkPassword(String password)
+        + boolean checkUsername(String username)
+    }
+
+    class UserAccount {
+        - Double balance
+
+        + UserAccount()
+        + UserAccount(@JsonProperty("balance") Double amount)
+        + void deposit(Double amount)
+        + void withdraw(Double amount)
+        + Double getBalance()
+        + boolean equalsForAccount(UserAccount accountToCompare)
+    }
+}
+
+' FXUI PACKAGE
+package FXUI.accessdata {
+    
+    interface CashkingAccess {
+        + Bank getBank()
+        + void updateBank(Bank bank)
+        + double getBalance()
+        + void deposit(double amount)
+        + void withdraw(double amount)
+        + void logInUser(String idNum, String password)
+        + boolean newUser(String idNum, String password)
+        + void reInitialize()
+    }
+
+    class CashkingLocalAccess {
+        - UsersOverview usersOverview
+        - Bank bank
+        - User user
+
+        + CashkingLocalAccess(String filePath)
+        + Bank getBank()
+        + void updateBank(Bank bank)
+        + double getBalance()
+        + void deposit(double amount)
+        + void withdraw(double amount)
+        + void logInUser(String idNum, String password)
+        + boolean newUser(String idNum, String password)
+        + void reInitialize()
+    }
+
+    CashkingLocalAccess ..|> CashkingAccess
+
+    class cashkingRemoteAccess {
+        - ObjectMapper objectMapper
+        - URI uri
+
+        - void connect()
+        + Bank getBank()
+        + void updateBank(Bank bank)
+        + void reInitialize()
+        + double getBalance()
+        + void deposit(double amount)
+        + void withdraw(double amount)
+        + void logInUser(String idNum, String password)
+        + boolean newUser(String idNum, String password)
+    }
+
+    cashkingRemoteAccess ..|> CashkingAccess
+}
+
+' PERSISTANCE PACKAGE
+package persistance {
+
+    class UsersOverview {
+        - String filePath
+        - ObjectMapper objectMapper
+        - static final String DEFAULT_FILE_PATH
+        - File jsonFile
+        
+        + UsersOverview(String filePath)
+        + void checkAndCreateFile()
+        + List<User> restoreUsers()
+        + cleanSaveUsers(Bank bank)
+        + clearFile()
+        + String getFilePath()
+    }
+}
+
+FXUI ..> core
+persistance ..> core
+FXUI ..> persistance
+
+User "1" --> "*" UserAccount : "Contains"
+Bank "1" --> "*" User : "Contains"
+
+@enduml
